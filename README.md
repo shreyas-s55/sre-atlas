@@ -1,12 +1,20 @@
 # SRE Mind Maps
 
-The infrastructure topics an SRE needs to know, in one place: AWS, Amazon EKS, Linux, Prometheus and Grafana.
+The infrastructure topics an SRE needs to know, in one place.
 
 Live site: https://shreyas-s55.github.io/sre-mind-maps/
 
+| Section | Maps |
+| --- | --- |
+| AWS | [AWS](aws.html) |
+| EKS | [EKS](eks.html) |
+| Linux | [Linux](linux.html) |
+| Observability | [Prometheus](prometheus.html), [Grafana](grafana.html) |
+| CI/CD | [Git](git.html), [Jenkins](jenkins.html), [GitHub Actions](github-actions.html), [GitLab CI](gitlab-ci.html), [Deployment and GitOps](deployment.html) |
+
 - `index.html` - home page with every topic and a search across all maps
-- `aws.html`, `eks.html`, `linux.html` - each has a mind map view and a reading view
-- `observability.html` - Prometheus compared with Grafana, with a map for each in `prometheus.html` and `grafana.html`
+- Each map has a mind map view and a reading view
+- Sections with more than one map also have a page that compares them
 - `assets/` - styles, scripts, topic data and fonts
 
 Topics can be marked as read on the home page or a topic page. This is saved only in your browser.
