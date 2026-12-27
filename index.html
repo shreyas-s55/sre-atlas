@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SRE Mind Maps</title>
-<meta name="description" content="The infrastructure topics an SRE needs to know, as interactive mind maps: AWS, EKS, Linux, observability and CI/CD.">
+<meta name="description" content="The infrastructure topics an SRE needs to know, as interactive mind maps: AWS, EKS, Linux, observability, CI/CD, infrastructure as code, Python and Bash, data stores, AI for operations and SRE fundamentals.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/theme.js"></script>
@@ -13,12 +13,12 @@
 <header class="top">
 <a class="brand" href="index.html"><svg viewBox="0 0 30 22" aria-hidden="true"><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M3 4h10l6 7h8" stroke="var(--l5)"/><path d="M3 11h24" stroke="var(--l0)"/><path d="M3 18h10l6-7" stroke="var(--l1)"/></g><circle cx="26" cy="11" r="3.4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg><span>SRE Mind Maps</span></a>
 <span class="grow"></span>
-<details class="all-maps" id="all-maps"><summary class="btn">All maps</summary><nav aria-label="All maps"><section class="ln-0"><a href="aws.html">AWS</a></section><section class="ln-1"><a href="eks.html">EKS</a></section><section class="ln-2"><a href="linux.html">Linux</a></section><section class="ln-3"><a href="observability.html">Observability</a><div><a href="prometheus.html">Prometheus</a><a href="grafana.html">Grafana</a></div></section><section class="ln-4"><a href="cicd.html">CI/CD</a><div><a href="git.html">Git</a><a href="jenkins.html">Jenkins</a><a href="github-actions.html">GitHub Actions</a><a href="gitlab-ci.html">GitLab CI</a><a href="deployment.html">Deployment and GitOps</a></div></section></nav></details>
+<details class="all-maps" id="all-maps"><summary class="btn">All maps</summary><nav aria-label="All maps"><div class="cols"><section class="ln-0"><a href="aws.html">AWS</a></section><section class="ln-1"><a href="eks.html">EKS</a></section><section class="ln-2"><a href="linux.html">Linux</a></section><section class="ln-3"><a href="observability.html">Observability</a><div><a href="prometheus.html">Prometheus</a><a href="grafana.html">Grafana</a></div></section><section class="ln-4"><a href="cicd.html">CI/CD</a><div><a href="git.html">Git</a><a href="jenkins.html">Jenkins</a><a href="github-actions.html">GitHub Actions</a><a href="gitlab-ci.html">GitLab CI</a><a href="deployment.html">Deployment and GitOps</a></div></section><section class="ln-5"><a href="infrastructure-as-code.html">Infrastructure as code</a><div><a href="terraform.html">Terraform</a><a href="ansible.html">Ansible</a></div></section><section class="ln-6"><a href="scripting.html">Python and Bash</a></section><section class="ln-7"><a href="data-stores.html">Data stores</a><div><a href="mongodb.html">MongoDB</a><a href="elasticsearch.html">Elasticsearch</a><a href="rabbitmq.html">RabbitMQ</a><a href="zookeeper.html">ZooKeeper</a></div></section><section class="ln-8"><a href="ai.html">AI for operations</a><div><a href="langchain.html">LangChain and LangGraph</a><a href="ai-agents.html">AI agents for incidents</a></div></section><section class="ln-9"><a href="sre-fundamentals.html">SRE fundamentals</a></section></div></nav></details>
 <button class="btn" id="theme" type="button" aria-label="Switch light or dark">Dark</button>
 </header>
 <main>
 <h1>What an SRE needs to know about infrastructure</h1>
-<p class="intro">AWS, EKS, Linux, observability and CI/CD in one place. Each topic has a plain definition, the key points and, where they help, the commands.</p>
+<p class="intro">From AWS and Linux to pipelines, data stores and incidents, in one place. Each topic has a plain definition, the key points and, where they help, the commands.</p>
 <div class="search"><input id="q" type="search" placeholder="Search all topics, like load average" aria-label="Search topics" role="combobox" aria-expanded="false" aria-controls="results" autocomplete="off"><ul class="results" id="results" role="listbox" hidden></ul></div>
 <div class="filter" id="filter" hidden><button class="btn" id="left" type="button" aria-pressed="false">Hide read topics</button><span>Ticks are saved in this browser only.</span></div>
 <section class="atlas" aria-labelledby="h-aws">
@@ -77,6 +77,65 @@
 <div class="lines" id="lines-deploy"></div>
 </section>
 </section>
+<section class="atlas group" aria-labelledby="h-sec-infrastructure-as-code">
+<div class="atlas-head"><h2 id="h-sec-infrastructure-as-code">Infrastructure as code</h2><span>Terraform builds the machines, Ansible sets them up.</span><a href="infrastructure-as-code.html">Terraform vs Ansible</a></div>
+<section class="atlas part" aria-labelledby="h-terraform">
+<div class="atlas-head"><h3 id="h-terraform">Terraform</h3><span id="count-terraform"></span><a href="terraform.html">Open the Terraform map</a></div>
+<p class="clear" id="clear-terraform" hidden>You have read every topic here.</p>
+<div class="lines" id="lines-terraform"></div>
+</section>
+<section class="atlas part" aria-labelledby="h-ansible">
+<div class="atlas-head"><h3 id="h-ansible">Ansible</h3><span id="count-ansible"></span><a href="ansible.html">Open the Ansible map</a></div>
+<p class="clear" id="clear-ansible" hidden>You have read every topic here.</p>
+<div class="lines" id="lines-ansible"></div>
+</section>
+</section>
+<section class="atlas" aria-labelledby="h-scripting">
+<div class="atlas-head"><h2 id="h-scripting">Python and Bash</h2><span id="count-scripting"></span><a href="scripting.html">Open the Python and Bash map</a></div>
+<p class="clear" id="clear-scripting" hidden>You have read every topic here.</p>
+<div class="lines" id="lines-scripting"></div>
+</section>
+<section class="atlas group" aria-labelledby="h-sec-data-stores">
+<div class="atlas-head"><h2 id="h-sec-data-stores">Data stores</h2><span>Documents, search, queues and coordination.</span><a href="data-stores.html">What each one is for</a></div>
+<section class="atlas part" aria-labelledby="h-mongodb">
+<div class="atlas-head"><h3 id="h-mongodb">MongoDB</h3><span id="count-mongodb"></span><a href="mongodb.html">Open the MongoDB map</a></div>
+<p class="clear" id="clear-mongodb" hidden>You have read every topic here.</p>
+<div class="lines" id="lines-mongodb"></div>
+</section>
+<section class="atlas part" aria-labelledby="h-elasticsearch">
+<div class="atlas-head"><h3 id="h-elasticsearch">Elasticsearch</h3><span id="count-elasticsearch"></span><a href="elasticsearch.html">Open the Elasticsearch map</a></div>
+<p class="clear" id="clear-elasticsearch" hidden>You have read every topic here.</p>
+<div class="lines" id="lines-elasticsearch"></div>
+</section>
+<section class="atlas part" aria-labelledby="h-rabbitmq">
+<div class="atlas-head"><h3 id="h-rabbitmq">RabbitMQ</h3><span id="count-rabbitmq"></span><a href="rabbitmq.html">Open the RabbitMQ map</a></div>
+<p class="clear" id="clear-rabbitmq" hidden>You have read every topic here.</p>
+<div class="lines" id="lines-rabbitmq"></div>
+</section>
+<section class="atlas part" aria-labelledby="h-zookeeper">
+<div class="atlas-head"><h3 id="h-zookeeper">ZooKeeper</h3><span id="count-zookeeper"></span><a href="zookeeper.html">Open the ZooKeeper map</a></div>
+<p class="clear" id="clear-zookeeper" hidden>You have read every topic here.</p>
+<div class="lines" id="lines-zookeeper"></div>
+</section>
+</section>
+<section class="atlas group" aria-labelledby="h-sec-ai-for-operations">
+<div class="atlas-head"><h2 id="h-sec-ai-for-operations">AI for operations</h2><span>Building agents, and using them in incidents.</span><a href="ai.html">From model to incident agent</a></div>
+<section class="atlas part" aria-labelledby="h-langchain">
+<div class="atlas-head"><h3 id="h-langchain">LangChain and LangGraph</h3><span id="count-langchain"></span><a href="langchain.html">Open the LangChain and LangGraph map</a></div>
+<p class="clear" id="clear-langchain" hidden>You have read every topic here.</p>
+<div class="lines" id="lines-langchain"></div>
+</section>
+<section class="atlas part" aria-labelledby="h-agents">
+<div class="atlas-head"><h3 id="h-agents">AI agents for incidents</h3><span id="count-agents"></span><a href="ai-agents.html">Open the AI agents for incidents map</a></div>
+<p class="clear" id="clear-agents" hidden>You have read every topic here.</p>
+<div class="lines" id="lines-agents"></div>
+</section>
+</section>
+<section class="atlas" aria-labelledby="h-sre">
+<div class="atlas-head"><h2 id="h-sre">SRE fundamentals</h2><span id="count-sre"></span><a href="sre-fundamentals.html">Open the SRE fundamentals map</a></div>
+<p class="clear" id="clear-sre" hidden>You have read every topic here.</p>
+<div class="lines" id="lines-sre"></div>
+</section>
 </main>
 <footer>A quick reference, not official documentation. Read a command before you run it, and check limits against the current docs.</footer>
 <script src="assets/data-aws.js"></script>
@@ -89,6 +148,16 @@
 <script src="assets/data-actions.js"></script>
 <script src="assets/data-gitlab.js"></script>
 <script src="assets/data-deploy.js"></script>
+<script src="assets/data-terraform.js"></script>
+<script src="assets/data-ansible.js"></script>
+<script src="assets/data-scripting.js"></script>
+<script src="assets/data-mongodb.js"></script>
+<script src="assets/data-elasticsearch.js"></script>
+<script src="assets/data-rabbitmq.js"></script>
+<script src="assets/data-zookeeper.js"></script>
+<script src="assets/data-langchain.js"></script>
+<script src="assets/data-agents.js"></script>
+<script src="assets/data-sre.js"></script>
 <script src="assets/common.js"></script>
 <script src="assets/home.js"></script>
 </body>

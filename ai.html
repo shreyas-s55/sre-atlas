@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI for operations - SRE Mind Maps</title>
+<meta name="description" content="AI for SRE work: LangChain, LangGraph, MCP and AI agents for incidents, how they fit together, and a mind map for each.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="home">
+<header class="top">
+<a class="brand" href="index.html"><svg viewBox="0 0 30 22" aria-hidden="true"><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M3 4h10l6 7h8" stroke="var(--l5)"/><path d="M3 11h24" stroke="var(--l0)"/><path d="M3 18h10l6-7" stroke="var(--l1)"/></g><circle cx="26" cy="11" r="3.4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg><span>SRE Mind Maps</span></a>
+<span class="grow"></span>
+<details class="all-maps" id="all-maps"><summary class="btn">All maps</summary><nav aria-label="All maps"><div class="cols"><section class="ln-0"><a href="aws.html">AWS</a></section><section class="ln-1"><a href="eks.html">EKS</a></section><section class="ln-2"><a href="linux.html">Linux</a></section><section class="ln-3"><a href="observability.html">Observability</a><div><a href="prometheus.html">Prometheus</a><a href="grafana.html">Grafana</a></div></section><section class="ln-4"><a href="cicd.html">CI/CD</a><div><a href="git.html">Git</a><a href="jenkins.html">Jenkins</a><a href="github-actions.html">GitHub Actions</a><a href="gitlab-ci.html">GitLab CI</a><a href="deployment.html">Deployment and GitOps</a></div></section><section class="ln-5"><a href="infrastructure-as-code.html">Infrastructure as code</a><div><a href="terraform.html">Terraform</a><a href="ansible.html">Ansible</a></div></section><section class="ln-6"><a href="scripting.html">Python and Bash</a></section><section class="ln-7"><a href="data-stores.html">Data stores</a><div><a href="mongodb.html">MongoDB</a><a href="elasticsearch.html">Elasticsearch</a><a href="rabbitmq.html">RabbitMQ</a><a href="zookeeper.html">ZooKeeper</a></div></section><section class="ln-8"><a href="ai.html" aria-current="page">AI for operations</a><div><a href="langchain.html">LangChain and LangGraph</a><a href="ai-agents.html">AI agents for incidents</a></div></section><section class="ln-9"><a href="sre-fundamentals.html">SRE fundamentals</a></section></div></nav></details>
+<button class="btn" id="theme" type="button" aria-label="Switch light or dark">Dark</button>
+</header>
+<nav class="sub" aria-label="AI for operations"><a href="ai.html" aria-current="page">How it fits together</a><a href="langchain.html">LangChain and LangGraph</a><a href="ai-agents.html">AI agents for incidents</a></nav>
+<main>
+<h1>From a language model to an incident agent</h1>
+<p class="intro">A model writes text. Tools let it look at your systems. Limits and approvals make it safe enough to use.</p>
+<div class="open-maps"><a class="btn" href="langchain.html">LangChain and LangGraph</a><a class="btn" href="ai-agents.html">AI agents for incidents</a></div>
+<div class="scroll"><table class="versus wide"><thead><tr><td></td><th scope="col">LangChain</th><th scope="col">LangGraph</th><th scope="col">MCP</th></tr></thead><tbody><tr><th scope="row">What it is</th><td data-of="LangChain">A library with a ready-made agent</td><td data-of="LangGraph">A library for drawing the steps yourself</td><td data-of="MCP">A standard way to offer tools</td></tr><tr><th scope="row">Use it when</th><td data-of="LangChain">One question and a few tools</td><td data-of="LangGraph">Fixed steps, long waits, approvals</td><td data-of="MCP">Several applications need the same tools</td></tr><tr><th scope="row">You write</th><td data-of="LangChain">Tools and instructions</td><td data-of="LangGraph">State, nodes and edges</td><td data-of="MCP">A small server</td></tr><tr><th scope="row">Remembers</th><td data-of="LangChain">The conversation, if you add a checkpointer</td><td data-of="LangGraph">Every step, with a checkpointer</td><td data-of="MCP">Nothing between requests</td></tr><tr><th scope="row">Waits for a person</th><td data-of="LangChain">With middleware</td><td data-of="LangGraph">With interrupt</td><td data-of="MCP">The application asks</td></tr></tbody></table></div>
+<div class="flows"><section class="ln-0"><h2>What happens when an alert fires</h2><ul class="stations"><li><b>Alert</b><p>Names the service, the symptom and the time.</p></li><li><b>Gather</b><p>Plain code collects errors, latency and recent changes.</p></li><li><b>Reason</b><p>The model lists likely causes and tests them with tools.</p></li><li><b>Report</b><p>Cause, evidence, next step, and what is unknown.</p></li><li><b>Person</b><p>Decides, and approves any change.</p></li></ul></section><section class="ln-6"><h2>Earning trust, in order</h2><ul class="stations"><li><b>Shadow</b><p>It runs beside people and nobody acts on it.</p></li><li><b>Read-only</b><p>It investigates and people use what it finds.</p></li><li><b>Suggest</b><p>It proposes a fix, with the way back.</p></li><li><b>Act after approval</b><p>A short list of safe actions.</p></li></ul></section></div>
+</main>
+<footer>A quick reference, not official documentation. Check details against the current docs.</footer>
+<script src="assets/common.js"></script>
+</body>
+</html>

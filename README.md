@@ -11,6 +11,11 @@ Live site: https://shreyas-s55.github.io/sre-mind-maps/
 | Linux | [Linux](linux.html) |
 | Observability | [Prometheus](prometheus.html), [Grafana](grafana.html) |
 | CI/CD | [Git](git.html), [Jenkins](jenkins.html), [GitHub Actions](github-actions.html), [GitLab CI](gitlab-ci.html), [Deployment and GitOps](deployment.html) |
+| Infrastructure as code | [Terraform](terraform.html), [Ansible](ansible.html) |
+| Python and Bash | [Python and Bash](scripting.html) |
+| Data stores | [MongoDB](mongodb.html), [Elasticsearch](elasticsearch.html), [RabbitMQ](rabbitmq.html), [ZooKeeper](zookeeper.html) |
+| AI for operations | [LangChain and LangGraph](langchain.html), [AI agents for incidents](ai-agents.html) |
+| SRE fundamentals | [SRE fundamentals](sre-fundamentals.html) |
 
 - `index.html` - home page with every topic and a search across all maps
 - Each map has a mind map view and a reading view

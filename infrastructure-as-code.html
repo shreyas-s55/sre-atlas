@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terraform and Ansible - SRE Mind Maps</title>
+<meta name="description" content="Terraform versus Ansible for SRE work: what each one does, how they fit together, and a mind map for each.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="home">
+<header class="top">
+<a class="brand" href="index.html"><svg viewBox="0 0 30 22" aria-hidden="true"><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M3 4h10l6 7h8" stroke="var(--l5)"/><path d="M3 11h24" stroke="var(--l0)"/><path d="M3 18h10l6-7" stroke="var(--l1)"/></g><circle cx="26" cy="11" r="3.4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg><span>SRE Mind Maps</span></a>
+<span class="grow"></span>
+<details class="all-maps" id="all-maps"><summary class="btn">All maps</summary><nav aria-label="All maps"><div class="cols"><section class="ln-0"><a href="aws.html">AWS</a></section><section class="ln-1"><a href="eks.html">EKS</a></section><section class="ln-2"><a href="linux.html">Linux</a></section><section class="ln-3"><a href="observability.html">Observability</a><div><a href="prometheus.html">Prometheus</a><a href="grafana.html">Grafana</a></div></section><section class="ln-4"><a href="cicd.html">CI/CD</a><div><a href="git.html">Git</a><a href="jenkins.html">Jenkins</a><a href="github-actions.html">GitHub Actions</a><a href="gitlab-ci.html">GitLab CI</a><a href="deployment.html">Deployment and GitOps</a></div></section><section class="ln-5"><a href="infrastructure-as-code.html" aria-current="page">Infrastructure as code</a><div><a href="terraform.html">Terraform</a><a href="ansible.html">Ansible</a></div></section><section class="ln-6"><a href="scripting.html">Python and Bash</a></section><section class="ln-7"><a href="data-stores.html">Data stores</a><div><a href="mongodb.html">MongoDB</a><a href="elasticsearch.html">Elasticsearch</a><a href="rabbitmq.html">RabbitMQ</a><a href="zookeeper.html">ZooKeeper</a></div></section><section class="ln-8"><a href="ai.html">AI for operations</a><div><a href="langchain.html">LangChain and LangGraph</a><a href="ai-agents.html">AI agents for incidents</a></div></section><section class="ln-9"><a href="sre-fundamentals.html">SRE fundamentals</a></section></div></nav></details>
+<button class="btn" id="theme" type="button" aria-label="Switch light or dark">Dark</button>
+</header>
+<nav class="sub" aria-label="Infrastructure as code"><a href="infrastructure-as-code.html" aria-current="page">Which is which</a><a href="terraform.html">Terraform</a><a href="ansible.html">Ansible</a></nav>
+<main>
+<h1>Terraform and Ansible</h1>
+<p class="intro">Terraform creates infrastructure. Ansible sets up what runs on it. Many teams use both.</p>
+<div class="open-maps"><a class="btn" href="terraform.html">Terraform</a><a class="btn" href="ansible.html">Ansible</a></div>
+<div class="scroll"><table class="versus"><thead><tr><td></td><th scope="col">Terraform</th><th scope="col">Ansible</th></tr></thead><tbody><tr><th scope="row">Main job</th><td data-of="Terraform">Create, change and delete infrastructure</td><td data-of="Ansible">Set up servers and run steps on them</td></tr><tr><th scope="row">Good for</th><td data-of="Terraform">Networks, clusters, databases, IAM</td><td data-of="Ansible">Packages, files, services, patching</td></tr><tr><th scope="row">How you write it</th><td data-of="Terraform">The end result, in HCL</td><td data-of="Ansible">Tasks in order, in YAML</td></tr><tr><th scope="row">Remembers what it made</th><td data-of="Terraform">Yes, in a state file</td><td data-of="Ansible">No: it checks each server when it runs</td></tr><tr><th scope="row">Dry run</th><td data-of="Terraform">terraform plan</td><td data-of="Ansible">ansible-playbook --check --diff</td></tr><tr><th scope="row">Connects with</th><td data-of="Terraform">Provider APIs</td><td data-of="Ansible">SSH, with nothing to install on the server</td></tr><tr><th scope="row">If someone changes it by hand</th><td data-of="Terraform">The next plan shows the drift</td><td data-of="Ansible">The next run puts it back</td></tr><tr><th scope="row">Main risk</th><td data-of="Terraform">A plan that replaces something important</td><td data-of="Ansible">A mistake sent to every server at once</td></tr></tbody></table></div>
+<div class="flows"><section class="ln-0"><h2>A new service, from nothing to running</h2><ul class="stations"><li><b>Terraform plan</b><p>Shows the network, servers and database to be made.</p></li><li><b>Review</b><p>Someone reads the plan, above all what it deletes.</p></li><li><b>Terraform apply</b><p>Creates them, and tags each server with its role.</p></li><li><b>Ansible</b><p>Finds the servers by tag and sets them up.</p></li><li><b>Checks</b><p>Health checks pass and traffic starts.</p></li></ul></section><section class="ln-5"><h2>A safe change to many servers</h2><ul class="stations"><li><b>Dry run</b><p>See what would change.</p></li><li><b>One server</b><p>Change it, then look.</p></li><li><b>A few</b><p>In batches, out of the load balancer.</p></li><li><b>The rest</b><p>Stop at the first failure.</p></li></ul></section></div>
+</main>
+<footer>A quick reference, not official documentation. Check details against the current docs.</footer>
+<script src="assets/common.js"></script>
+</body>
+</html>
