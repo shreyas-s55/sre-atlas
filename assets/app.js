@@ -5,7 +5,11 @@ const NS='http://www.w3.org/2000/svg';
 const map=$('#map'),viewG=$('#view'),panel=$('#panel'),reader=$('#reader'),side=$('#side'),shell=$('#shell');
 let view='map',sel=null,scale=1,tx=0,ty=0,box,tall=false;
 let shown=[];
-const open=new Set(nodes.filter(n=>n.depth<2).map(n=>n.i));
+// On a phone the map opens one way (to the right) and one category at a time, so the text stays readable.
+const phone=matchMedia('(max-width:640px)'),narrow=()=>phone.matches;
+const first=()=>nodes.filter(n=>n.depth<(narrow()?1:2)).map(n=>n.i);
+const open=new Set(first());
+const label=n=>narrow()&&!n.depth?n.t.replace(/ for SRE$/,''):n.t;
 
 /* sidebar */
 const items=new Map();
@@ -41,7 +45,7 @@ function article(n){
     n.i?h('nav',{class:'crumbs','aria-label':'Path'},trail(n).map(p=>h('button',{onclick:()=>go(p)},p.t))):null,
     h('h1',null,n.t),
     h('p',{class:'lead'},n.def),
-    n.depth===2?h('button',{class:'btn mark','aria-pressed':String(SRE.done.has(n)),onclick:()=>{SRE.done.toggle(n);render()}},SRE.done.has(n)?'Covered':'Mark as covered'):null,
+    n.depth===2?h('button',{class:'btn mark','aria-pressed':String(SRE.done.has(n)),onclick:()=>{SRE.done.toggle(n);render()}},SRE.done.has(n)?'Marked as read':'Mark as read'):null,
     n.rel?h('p',{class:'rel'},'Works with: '+n.rel):null,
     n.r?[h('h2',null,'Quick reference'),h('pre',null,n.r)]:null,
     n.c?[h('h2',null,'Commands'),commands(n.c)]:null,
@@ -55,17 +59,19 @@ function article(n){
 
 /* map drawing */
 const ctx=document.createElement('canvas').getContext('2d');
-function measure(){for(const n of nodes){ctx.font=(n.depth<2?'800 ':'400 ')+(n.depth?14:20)+'px Overpass, system-ui, sans-serif';n.w=Math.ceil(ctx.measureText(n.t+(n.kids.length?'  +':'')).width)+28}}
+const rootSize=()=>narrow()?16:20;
+function measure(){for(const n of nodes){ctx.font=(n.depth<2?'800 ':'400 ')+(n.depth?14:rootSize())+'px Overpass, system-ui, sans-serif';n.w=Math.ceil(ctx.measureText(label(n)+(n.depth&&n.kids.length?'  +':'')).width)+28}}
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 function layout(){
   root.x=-root.w/2;root.y=0;
-  for(const d of ['L','R']){
+  const gap=narrow()?26:40;
+  for(const d of narrow()?['R']:['L','R']){
     let y=0;const seen=[];
-    const walk=n=>{seen.push(n);const ks=open.has(n.i)?n.kids:[];
-      n.x=d==='R'?n.parent.x+n.parent.w+40:n.parent.x-40-n.w;
-      if(!ks.length){n.y=y;y+=37}else{ks.forEach(walk);n.y=(ks[0].y+ks.at(-1).y)/2}
-      if(n.depth===1)y+=14};
-    root.kids.filter(k=>k.side===d).forEach(walk);
+    const walk=n=>{seen.push(n);n.dir=d;const ks=open.has(n.i)?n.kids:[];
+      n.x=d==='R'?n.parent.x+n.parent.w+gap:n.parent.x-gap-n.w;
+      if(!ks.length){n.y=y;y+=narrow()?40:37}else{ks.forEach(walk);n.y=(ks[0].y+ks.at(-1).y)/2}
+      if(n.depth===1)y+=narrow()?10:14};
+    root.kids.filter(k=>narrow()||k.side===d).forEach(walk);
     seen.forEach(n=>n.y-=y/2)}}
 const apply=()=>viewG.setAttribute('transform',`translate(${tx},${ty}) scale(${scale})`);
 function draw(){
@@ -74,20 +80,28 @@ function draw(){
   box={x0:0,x1:0,y0:0,y1:0};
   const walk=n=>{
     box.x0=Math.min(box.x0,n.x);box.x1=Math.max(box.x1,n.x+n.w);box.y0=Math.min(box.y0,n.y-20);box.y1=Math.max(box.y1,n.y+20);
-    if(n.parent){const p=n.parent,r=n.side==='R',a=p===root?0:(r?p.x+p.w:p.x),b=r?n.x:n.x+n.w,m=(a+b)/2;
+    if(n.parent){const p=n.parent,r=n.dir==='R',a=p===root?0:(r?p.x+p.w:p.x),b=r?n.x:n.x+n.w,m=(a+b)/2;
       el('path',{class:'ln-'+n.k,d:`M${a} ${p.y}C${m} ${p.y} ${m} ${n.y} ${b} ${n.y}`},links)}
     const tall=n.depth?29:52,cls=['n',n.i?'ln-'+n.k:'root',n.depth===1?'cat1':'',n.deep?'deep':'',n===sel?'sel':''].join(' ');
     const g=el('g',{class:cls,tabindex:0,role:'button','aria-label':n.t,'data-i':n.i},pills);
     el('rect',{x:n.x,y:n.y-tall/2,width:n.w,height:tall,rx:tall/2},g);
-    el('text',{x:n.x+n.w/2,y:n.y+(n.depth?5:7),'text-anchor':'middle','font-size':n.depth?14:20},g).textContent=n.t+(n.kids.length&&!open.has(n.i)?'  +':'');
+    el('text',{x:n.x+n.w/2,y:n.y+(n.depth?5:narrow()?6:7),'text-anchor':'middle','font-size':n.depth?14:rootSize()},g).textContent=label(n)+(n.kids.length&&!open.has(n.i)?'  +':'');
     if(open.has(n.i))n.kids.forEach(walk)};
   walk(root);apply()}
 const size=()=>{const r=map.getBoundingClientRect(),wide=innerWidth>900;
   return{w:r.width,h:wide||panel.hidden?r.height:r.height-panel.offsetHeight,r}};
 function fit(){const f=size(),w=box.x1-box.x0,hh=box.y1-box.y0;
+  if(narrow()){scale=Math.max(.8,Math.min(1,(f.w-20)/w));tx=10-box.x0*scale;
+    ty=hh*scale<f.h-60?f.h/2+20-(box.y0+hh/2)*scale:56-box.y0*scale;return apply()}
   scale=Math.min(1,(f.w-30)/w,(f.h-70)/hh);if(innerWidth<=900)scale=Math.max(scale,.5);
   tx=f.w/2-(box.x0+w/2)*scale;ty=f.h/2-(box.y0+hh/2)*scale;apply()}
-function centre(n){const f=size();scale=Math.max(innerWidth>900?.9:.75,Math.min(scale,1.2));tx=f.w/2-(n.x+n.w/2)*scale;ty=f.h/2-n.y*scale;apply()}
+function centre(n){const f=size();
+  if(narrow()){
+    const kids=open.has(n.i)?n.kids:[],from=kids.length||!n.parent?n:n.parent;
+    const right=kids.length?Math.max(...kids.map(k=>k.x+k.w)):n.x+n.w;
+    scale=Math.max(.8,Math.min(scale,1));
+    tx=(right-from.x)*scale<=f.w-20?10-from.x*scale:f.w-8-right*scale;ty=f.h/2-n.y*scale;return apply()}
+  scale=Math.max(innerWidth>900?.9:.75,Math.min(scale,1.2));tx=f.w/2-(n.x+n.w/2)*scale;ty=f.h/2-n.y*scale;apply()}
 function zoom(k,x,y){const f=size();x??=f.w/2;y??=f.h/2;const s=Math.max(.1,Math.min(2.5,scale*k)),r=s/scale;tx=x-(x-tx)*r;ty=y-(y-ty)*r;scale=s;apply()}
 
 /* state */
@@ -113,7 +127,7 @@ function go(n,{view:v,push=true,move=true}={}){
   trail(n).forEach(p=>open.add(p.i));
   render();
   if(view==='map'){draw();if(move){const f=size(),x=(n.x+n.w/2)*scale+tx,y=n.y*scale+ty;
-    if(move==='centre'||x<40||x>f.w-40||y<50||y>f.h-30)centre(n)}}
+    if(narrow()||move==='centre'||x<40||x>f.w-40||y<50||y>f.h-30)centre(n)}}
   if(push)history.pushState(null,'',url(n,view))}
 function fromUrl(){
   const path=decodeURIComponent(location.hash.slice(1));
@@ -131,10 +145,14 @@ addEventListener('popstate',fromUrl);
 const pts=new Map();let moved=0,down=null;
 function tap(n){
   const ox=n.x*scale+tx,oy=n.y*scale+ty;
-  if(n.kids.length&&n!==root){if(!open.has(n.i))open.add(n.i);else if(sel===n)open.delete(n.i)}
-  sel=n;render();draw();tx=ox-n.x*scale;ty=oy-n.y*scale;apply();
-  const f=size(),x=(n.x+n.w/2)*scale+tx,y=n.y*scale+ty;
-  if(x<40||x>f.w-40||y<50||y>f.h-30)centre(n);
+  if(n.kids.length&&n!==root){
+    if(!open.has(n.i)){if(narrow()&&n.depth===1)root.kids.forEach(k=>open.delete(k.i));open.add(n.i)}
+    else if(sel===n)open.delete(n.i)}
+  sel=n;render();draw();
+  if(narrow()){n.depth===1&&!open.has(n.i)?fit():centre(n)}
+  else{tx=ox-n.x*scale;ty=oy-n.y*scale;apply();
+    const f=size(),x=(n.x+n.w/2)*scale+tx,y=n.y*scale+ty;
+    if(x<40||x>f.w-40||y<50||y>f.h-30)centre(n)}
   history.pushState(null,'',url(n,view))}
 map.addEventListener('pointerdown',e=>{document.body.classList.remove('nav-open');if(!pts.size){moved=0;down=e.target.closest('.n')}pts.set(e.pointerId,[e.clientX,e.clientY])});
 addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;const c=[e.clientX,e.clientY],other=[...pts].find(([k])=>k!==e.pointerId);
@@ -149,7 +167,9 @@ map.addEventListener('keydown',e=>{const g=e.target.closest('.n');if(g&&(e.key==
 $('#in').onclick=()=>zoom(1.3);$('#out').onclick=()=>zoom(1/1.3);$('#fit').onclick=fit;
 $('#all').onclick=()=>{nodes.forEach(n=>open.add(n.i));draw();fit()};
 $('#less').onclick=()=>{open.clear();open.add(0);draw();fit()};
+phone.addEventListener('change',()=>{open.clear();first().forEach(i=>open.add(i));sel&&trail(sel).forEach(p=>open.add(p.i));measure();if(view==='map'){draw();sel&&sel.i?centre(sel):fit()}});
 
+if(narrow())$('#q').placeholder='Search topics';
 SRE.searchBox($('#q'),$('#results'),[nodes],n=>go(n,{move:'centre'}));
 document.fonts.ready.then(()=>{measure();fromUrl()});
 })();
