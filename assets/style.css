@@ -27,9 +27,18 @@ button{cursor:pointer}
 header.top{display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--surface);border-bottom:1px solid var(--rule);position:relative;z-index:20}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap}
 .brand svg{width:30px;height:22px}
-.maps{display:flex;gap:2px}
-.maps a{padding:6px 12px 3px;text-decoration:none;font-weight:600;color:var(--muted);border-bottom:3px solid transparent}
-.maps a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+.all-maps{position:relative}
+.all-maps summary{list-style:none;cursor:pointer;font-weight:600;display:flex;align-items:center;gap:8px}
+.all-maps summary::-webkit-details-marker{display:none}
+.all-maps summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.all-maps[open] summary{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.all-maps nav{position:absolute;left:0;top:calc(100% + 9px);width:min(720px,calc(100vw - 36px));max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow:auto;overscroll-behavior:contain;columns:3 200px;column-gap:26px;padding:18px 20px 6px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;box-shadow:0 18px 40px rgb(0 0 0/.22);z-index:40}
+.home .all-maps nav{left:auto;right:0}
+.all-maps section{break-inside:avoid;margin-bottom:14px;padding-left:12px;border-left:4px solid var(--c)}
+.all-maps a{display:block;padding:4px 8px;border-radius:5px;text-decoration:none;line-height:1.35}
+.all-maps section>a{font-weight:800}
+.all-maps a:hover{background:var(--code)}
+.all-maps a[aria-current]{background:var(--ink);color:var(--surface)}
 .sub{display:flex;gap:4px;padding:6px 18px;background:var(--surface);border-bottom:1px solid var(--rule);overflow-x:auto}
 .sub a{padding:3px 12px;border-radius:20px;text-decoration:none;font-weight:600;color:var(--muted);white-space:nowrap}
 .sub a:hover{color:var(--ink)}
@@ -40,7 +49,8 @@ header.top{display:flex;align-items:center;gap:14px;padding:10px 18px;background
 .versus{border-collapse:collapse;width:100%;max-width:880px;background:var(--surface)}
 .versus th,.versus td{border:1px solid var(--rule);padding:10px 14px;text-align:left;vertical-align:top}
 .versus thead th{font-size:18px;font-weight:800;border-bottom:3px solid var(--ink)}
-.versus tbody th{font-weight:600;color:var(--muted)}
+.versus tbody th{font-weight:600;color:var(--muted);white-space:nowrap}
+.versus.wide{max-width:1080px}
 .flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;max-width:880px;margin-top:34px}
 .flows h2{font-size:19px;font-weight:800;margin:0 0 14px}
 .part{margin-top:22px}
@@ -153,6 +163,13 @@ body[data-view=read] .stage,body[data-view=read] .panel,body[data-view=map] .rea
 .atlas-head h2{margin:0;font-size:24px;font-weight:800}
 .atlas-head span{color:var(--muted)}
 .atlas-head a{margin-left:auto;font-weight:600;text-underline-offset:4px}
+.atlas-head .fold{font-weight:600;align-self:center}
+.atlas:not(.open)>.lines{columns:auto;display:flex;flex-wrap:wrap;gap:8px 9px}
+.atlas:not(.open)>.lines .line{margin:0}
+.atlas:not(.open)>.lines .badge{margin:0}
+.atlas:not(.open)>.lines .stations{display:none}
+.atlas:not(.open,.group)>.atlas-head{margin-bottom:14px}
+.group>.atlas-head{margin-bottom:0}
 .lines{columns:5 205px;column-gap:26px}
 .line{break-inside:avoid;margin-bottom:28px}
 .badge{display:inline-block;background:var(--c);color:var(--on);font-weight:800;border-radius:20px;padding:4px 14px;text-decoration:none;line-height:1.35;margin-bottom:8px}
@@ -171,7 +188,8 @@ footer{max-width:1180px;margin:0 auto;padding:20px 22px 40px;color:var(--muted);
   .app .seg{order:10}
   .app header.top .grow{display:block}
   .menu{display:block}
-  .maps a{padding:5px 8px 2px}
+  .all-maps{position:static}
+  .all-maps nav,.home .all-maps nav{left:10px;right:10px;top:calc(100% + 6px);width:auto}
   .seg button{padding:5px 10px}
   .btn{padding:5px 10px}
   .shell,body[data-view=map] .shell.with-panel{display:block;position:relative}
@@ -185,26 +203,32 @@ footer{max-width:1180px;margin:0 auto;padding:20px 22px 40px;color:var(--muted);
   .reader .topic h1{font-size:28px}
   .tools{left:8px;top:8px;bottom:auto}
 }
-.fold{display:none}
 @media (max-width:640px){
-  .maps a{padding:5px 6px 2px;font-size:15px}
   header.top,.app header.top{column-gap:8px;row-gap:4px;padding:8px 10px 6px}
   header.top .btn{padding:6px 9px}
   .brand{order:1}
   header.top .grow{order:2;display:block}
   header.top #theme{order:3}
-  .maps{order:4;flex:1 0 100%;justify-content:space-between;overflow-x:auto}
-  .app header.top .maps{order:2;flex:1 1 0;min-width:0;gap:0}
-  .app header.top .grow{display:none}
+  .all-maps{order:3;position:static}
+  .all-maps nav,.home .all-maps nav{left:8px;right:8px;top:calc(100% + 6px);width:auto;columns:1;padding:14px 14px 2px;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px)}
+  .all-maps section>div{display:flex;flex-wrap:wrap;gap:0 4px}
+  .all-maps a{padding:7px 8px}
   .app header.top #theme{order:3}
   .app header.top::after{order:4}
   .app header.top .menu{order:5}
   .app header.top .search{order:6}
   .app header.top .seg{order:7}
-  .app .maps a{padding:5px 4px 2px;font-size:14px}
   .seg button{padding:6px 11px}
   .sub{padding:5px 10px}
   .versus th,.versus td{padding:8px;font-size:14px}
+  .versus tbody th{white-space:normal}
+  .versus.wide,.versus.wide tbody,.versus.wide tr{display:block;border:0;background:none}
+  .versus.wide thead{display:none}
+  .versus.wide tr{background:var(--surface);border:1px solid var(--rule);border-radius:8px;margin-bottom:12px;padding:10px 12px}
+  .versus.wide th,.versus.wide td{border:0;padding:0;font-size:15px}
+  .versus.wide tbody th{display:block;font-size:17px;font-weight:800;color:var(--ink);margin-bottom:6px}
+  .versus.wide td{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:5px 0;border-top:1px solid var(--rule)}
+  .versus.wide td::before{content:attr(data-of);font-weight:600;color:var(--muted)}
 
   .panel{max-height:44%}
   .panel.tall{max-height:100%}
@@ -218,8 +242,8 @@ footer{max-width:1180px;margin:0 auto;padding:20px 22px 40px;color:var(--muted);
   .home h1{font-size:30px}
   .intro{font-size:17px;margin-bottom:16px}
   .atlas{margin-top:20px}
-  .atlas-head{gap:6px 12px;margin-bottom:0;padding-bottom:10px}
-  .atlas-head .fold{display:inline-block;margin-left:auto;font-weight:600}
+  .atlas-head,.atlas:not(.open,.group)>.atlas-head{gap:6px 12px;margin-bottom:0;padding-bottom:10px}
+  .atlas-head .fold{margin-left:auto}
   .atlas-head a{order:3;margin-left:0;flex-basis:100%;padding:4px 0}
   .part{margin-top:14px}
   .part>.atlas-head{border-bottom-color:var(--rule)}

@@ -9,7 +9,7 @@ let shown=[];
 const phone=matchMedia('(max-width:640px)'),narrow=()=>phone.matches;
 const first=()=>nodes.filter(n=>n.depth<(narrow()?1:2)).map(n=>n.i);
 const open=new Set(first());
-const label=n=>narrow()&&!n.depth?n.t.replace(/ for SRE$/,''):n.t;
+const label=n=>narrow()&&!n.depth?document.body.dataset.short||n.t.replace(/ for SRE$/,''):n.t;
 
 /* sidebar */
 const items=new Map();

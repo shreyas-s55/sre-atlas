@@ -1,6 +1,6 @@
 'use strict';
 const SRE=window.SRE=window.SRE||{};
-SRE.pages={aws:{file:'aws.html',name:'AWS'},eks:{file:'eks.html',name:'EKS'},linux:{file:'linux.html',name:'Linux'},prometheus:{file:'prometheus.html',name:'Prometheus'},grafana:{file:'grafana.html',name:'Grafana'}};
+SRE.pages={"aws":{"file":"aws.html","name":"AWS"},"eks":{"file":"eks.html","name":"EKS"},"linux":{"file":"linux.html","name":"Linux"},"prometheus":{"file":"prometheus.html","name":"Prometheus"},"grafana":{"file":"grafana.html","name":"Grafana"},"git":{"file":"git.html","name":"Git"},"jenkins":{"file":"jenkins.html","name":"Jenkins"},"actions":{"file":"github-actions.html","name":"GitHub Actions"},"gitlab":{"file":"gitlab-ci.html","name":"GitLab CI"},"deploy":{"file":"deployment.html","name":"Deployment and GitOps"}};
 SRE.$=s=>document.querySelector(s);
 SRE.h=(tag,attrs,...kids)=>{const e=document.createElement(tag);
   for(const[k,v]of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.startsWith('on'))e[k]=v;else e.setAttribute(k,v===true?'':v)}
@@ -61,4 +61,13 @@ SRE.searchBox=(input,list,lists,pick)=>{
   const label=()=>b.textContent=dark()?'Light':'Dark';
   b.onclick=()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}label()};
   mq.addEventListener('change',label);label();
+})();
+(()=>{
+  const m=SRE.$('#all-maps');
+  document.addEventListener('pointerdown',e=>{if(m.open&&!m.contains(e.target))m.open=false});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.firstElementChild.focus()}});
+  addEventListener('pageshow',()=>m.open=false);
+  // Keep the current page in view when the section bar is wider than a phone.
+  const bar=SRE.$('.sub'),now=bar&&bar.querySelector('[aria-current]');
+  if(now)bar.scrollLeft=now.offsetLeft-(bar.clientWidth-now.offsetWidth)/2;
 })();
