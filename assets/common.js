@@ -1,6 +1,6 @@
 'use strict';
 const SRE=window.SRE;
-SRE.pages={aws:{file:'aws.html',name:'AWS'},linux:{file:'linux.html',name:'Linux'}};
+SRE.pages={aws:{file:'aws.html',name:'AWS'},eks:{file:'eks.html',name:'EKS'},linux:{file:'linux.html',name:'Linux'}};
 SRE.$=s=>document.querySelector(s);
 SRE.h=(tag,attrs,...kids)=>{const e=document.createElement(tag);
   for(const[k,v]of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.startsWith('on'))e[k]=v;else e.setAttribute(k,v===true?'':v)}
