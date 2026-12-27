@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SRE Mind Maps</title>
-<meta name="description" content="Revise AWS, EKS and Linux for SRE work, one topic at a time, with interactive mind maps.">
+<meta name="description" content="The AWS, EKS, Linux, Prometheus and Grafana topics an SRE needs to know, as interactive mind maps.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/theme.js"></script>
@@ -13,34 +13,49 @@
 <header class="top">
 <a class="brand" href="index.html"><svg viewBox="0 0 30 22" aria-hidden="true"><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M3 4h10l6 7h8" stroke="var(--l5)"/><path d="M3 11h24" stroke="var(--l0)"/><path d="M3 18h10l6-7" stroke="var(--l1)"/></g><circle cx="26" cy="11" r="3.4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg><span>SRE Mind Maps</span></a>
 <span class="grow"></span>
-<nav class="maps" aria-label="Maps"><a href="aws.html">AWS</a><a href="eks.html">EKS</a><a href="linux.html">Linux</a></nav>
+<nav class="maps" aria-label="Maps"><a href="aws.html">AWS</a><a href="eks.html">EKS</a><a href="linux.html">Linux</a><a href="observability.html">Observability</a></nav>
 <button class="btn" id="theme" type="button" aria-label="Switch light or dark">Dark</button>
 </header>
 <main>
-<h1>Revise AWS, EKS and Linux, one topic at a time</h1>
-<p class="intro">Each topic has a plain definition, what to know and, where they help, the commands. Tick the circle beside a topic once you have covered it.</p>
+<h1>What an SRE needs to know about infrastructure</h1>
+<p class="intro">AWS, EKS, Linux, Prometheus and Grafana in one place. Each topic has a plain definition, the key points and, where they help, the commands.</p>
 <div class="search"><input id="q" type="search" placeholder="Search all topics, like load average" aria-label="Search topics" role="combobox" aria-expanded="false" aria-controls="results" autocomplete="off"><ul class="results" id="results" role="listbox" hidden></ul></div>
-<div class="filter"><button class="btn" id="left" type="button" aria-pressed="false">Show only what is left</button><span>Ticks are saved in this browser only.</span></div>
+<div class="filter" id="filter" hidden><button class="btn" id="left" type="button" aria-pressed="false">Hide read topics</button><span>Ticks are saved in this browser only.</span></div>
 <section class="atlas" aria-labelledby="h-aws">
 <div class="atlas-head"><h2 id="h-aws">AWS</h2><span id="count-aws"></span><a href="aws.html">Open the AWS map</a></div>
-<p class="clear" id="clear-aws" hidden>Everything here is covered.</p>
+<p class="clear" id="clear-aws" hidden>You have read every topic here.</p>
 <div class="lines" id="lines-aws"></div>
 </section>
 <section class="atlas" aria-labelledby="h-eks">
 <div class="atlas-head"><h2 id="h-eks">EKS</h2><span id="count-eks"></span><a href="eks.html">Open the EKS map</a></div>
-<p class="clear" id="clear-eks" hidden>Everything here is covered.</p>
+<p class="clear" id="clear-eks" hidden>You have read every topic here.</p>
 <div class="lines" id="lines-eks"></div>
 </section>
 <section class="atlas" aria-labelledby="h-linux">
 <div class="atlas-head"><h2 id="h-linux">Linux</h2><span id="count-linux"></span><a href="linux.html">Open the Linux map</a></div>
-<p class="clear" id="clear-linux" hidden>Everything here is covered.</p>
+<p class="clear" id="clear-linux" hidden>You have read every topic here.</p>
 <div class="lines" id="lines-linux"></div>
 </section>
+<section class="atlas" aria-labelledby="h-obs">
+<div class="atlas-head"><h2 id="h-obs">Observability</h2><span>Prometheus collects the numbers, Grafana shows them.</span><a href="observability.html">Prometheus vs Grafana</a></div>
+<section class="atlas part" aria-labelledby="h-prometheus">
+<div class="atlas-head"><h3 id="h-prometheus">Prometheus</h3><span id="count-prometheus"></span><a href="prometheus.html">Open the Prometheus map</a></div>
+<p class="clear" id="clear-prometheus" hidden>You have read every topic here.</p>
+<div class="lines" id="lines-prometheus"></div>
+</section>
+<section class="atlas part" aria-labelledby="h-grafana">
+<div class="atlas-head"><h3 id="h-grafana">Grafana</h3><span id="count-grafana"></span><a href="grafana.html">Open the Grafana map</a></div>
+<p class="clear" id="clear-grafana" hidden>You have read every topic here.</p>
+<div class="lines" id="lines-grafana"></div>
+</section>
+</section>
 </main>
-<footer>Study notes, not official documentation. Read a command before you run it, and check limits against the current docs.</footer>
+<footer>A quick reference, not official documentation. Read a command before you run it, and check limits against the current docs.</footer>
 <script src="assets/data-aws.js"></script>
 <script src="assets/data-eks.js"></script>
 <script src="assets/data-linux.js"></script>
+<script src="assets/data-prometheus.js"></script>
+<script src="assets/data-grafana.js"></script>
 <script src="assets/common.js"></script>
 <script src="assets/home.js"></script>
 </body>
