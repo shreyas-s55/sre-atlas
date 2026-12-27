@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prometheus and Grafana - SRE Atlas</title>
 <meta name="description" content="Prometheus versus Grafana for SRE work: what each one does, and a mind map for each.">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/theme.js"></script>
+<link rel="icon" href="assets/icon.svg?v=8741da12" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=3e13bf73">
+<script src="assets/theme.js?v=629d8918"></script>
 </head>
 <body class="home">
 <header class="top">
@@ -25,6 +25,6 @@
 <div class="flows"><section class="ln-5"><h2>How data reaches a dashboard</h2><ul class="stations"><li><b>Your servers and apps</b><p>They expose a metrics page, directly or through an exporter.</p></li><li><b>Prometheus</b><p>Scrapes the page and stores the samples.</p></li><li><b>Grafana</b><p>Runs PromQL against Prometheus and draws panels.</p></li><li><b>You</b><p>Read the dashboard.</p></li></ul></section><section class="ln-6"><h2>How an alert reaches you</h2><ul class="stations"><li><b>Prometheus rule</b><p>A query stays true for long enough.</p></li><li><b>Alertmanager</b><p>Groups, silences and routes the alert.</p></li><li><b>On-call engineer</b><p>Gets one clear message with a runbook.</p></li></ul></section></div>
 </main>
 <footer>A quick reference, not official documentation. Check details against the current docs.</footer>
-<script src="assets/common.js"></script>
+<script src="assets/common.js?v=a7f82ea1"></script>
 </body>
 </html>

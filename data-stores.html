@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Data stores - SRE Atlas</title>
 <meta name="description" content="MongoDB, Elasticsearch, RabbitMQ and ZooKeeper for SRE work: what each one is for, how each one fails, and a mind map for each.">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/theme.js"></script>
+<link rel="icon" href="assets/icon.svg?v=8741da12" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=3e13bf73">
+<script src="assets/theme.js?v=629d8918"></script>
 </head>
 <body class="home">
 <header class="top">
@@ -25,6 +25,6 @@
 <div class="flows"><section class="ln-1"><h2>One order, four stores</h2><ul class="stations"><li><b>MongoDB</b><p>The order is saved as a document.</p></li><li><b>RabbitMQ</b><p>A message asks the workers to pack and send it.</p></li><li><b>Elasticsearch</b><p>Logs from every step can be searched.</p></li><li><b>ZooKeeper</b><p>Behind the scenes, clusters that rely on it agree on a leader.</p></li></ul></section><section class="ln-6"><h2>When any of them is unwell</h2><ul class="stations"><li><b>Is there a majority?</b><p>Without one, most of them stop accepting changes.</p></li><li><b>Is a disk full?</b><p>The most common cause, and the easiest to check.</p></li><li><b>Is a copy behind?</b><p>Lag now is data loss later.</p></li><li><b>What changed?</b><p>A deploy, a new query, or more traffic.</p></li></ul></section></div>
 </main>
 <footer>A quick reference, not official documentation. Check details against the current docs.</footer>
-<script src="assets/common.js"></script>
+<script src="assets/common.js?v=a7f82ea1"></script>
 </body>
 </html>
