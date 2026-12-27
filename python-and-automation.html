@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bash, Python, LangChain and LangGraph - SRE Atlas</title>
+<meta name="description" content="Bash, Python, LangChain and LangGraph for SRE work: when to use each one, and a mind map for each.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+</head>
+<body class="home">
+<header class="top">
+<a class="brand" href="index.html"><svg viewBox="0 0 30 22" aria-hidden="true"><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M3 4h10l6 7h8" stroke="var(--l5)"/><path d="M3 11h24" stroke="var(--l0)"/><path d="M3 18h10l6-7" stroke="var(--l1)"/></g><circle cx="26" cy="11" r="3.4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg><span>SRE Atlas</span></a>
+<span class="grow"></span>
+<details class="all-maps" id="all-maps"><summary class="btn">All maps</summary><nav aria-label="All maps"><div class="cols"><section class="ln-0"><a href="aws.html">AWS</a></section><section class="ln-1"><a href="eks.html">EKS</a></section><section class="ln-2"><a href="linux.html">Linux</a></section><section class="ln-3"><a href="observability.html">Observability</a><div><a href="prometheus.html">Prometheus</a><a href="grafana.html">Grafana</a></div></section><section class="ln-4"><a href="cicd.html">CI/CD</a><div><a href="git.html">Git</a><a href="jenkins.html">Jenkins</a><a href="github-actions.html">GitHub Actions</a><a href="gitlab-ci.html">GitLab CI</a><a href="deployment.html">Deployment and GitOps</a></div></section><section class="ln-5"><a href="infrastructure-as-code.html">Infrastructure as code</a><div><a href="terraform.html">Terraform</a><a href="ansible.html">Ansible</a></div></section><section class="ln-6"><a href="python-and-automation.html" aria-current="page">Python and automation</a><div><a href="scripting.html">Python and Bash</a><a href="langchain.html">LangChain and LangGraph</a></div></section><section class="ln-7"><a href="data-stores.html">Data stores</a><div><a href="mongodb.html">MongoDB</a><a href="elasticsearch.html">Elasticsearch</a><a href="rabbitmq.html">RabbitMQ</a><a href="zookeeper.html">ZooKeeper</a></div></section><section class="ln-8"><a href="ai-for-sre.html">AI for SRE</a><div><a href="ai.html">Ways to build an agent</a></div></section><section class="ln-9"><a href="sre-fundamentals.html">SRE fundamentals</a></section></div></nav></details>
+<button class="btn" id="theme" type="button" aria-label="Switch light or dark">Dark</button>
+</header>
+<nav class="sub" aria-label="Python and automation"><a href="python-and-automation.html" aria-current="page">Which one when</a><a href="scripting.html">Python and Bash</a><a href="langchain.html">LangChain and LangGraph</a></nav>
+<main>
+<h1>From a one-line script to an agent</h1>
+<p class="intro">Start with the smallest thing that works. Move to the next one only when the job asks for it.</p>
+<div class="open-maps"><a class="btn" href="scripting.html">Python and Bash</a><a class="btn" href="langchain.html">LangChain and LangGraph</a></div>
+<div class="scroll"><table class="versus wide"><thead><tr><td></td><th scope="col">Bash</th><th scope="col">Python</th><th scope="col">LangChain</th><th scope="col">LangGraph</th></tr></thead><tbody><tr><th scope="row">Best for</th><td data-of="Bash">Joining a few commands</td><td data-of="Python">Logic, APIs and data</td><td data-of="LangChain">One question and a few tools</td><td data-of="LangGraph">Fixed steps, long waits, approvals</td></tr><tr><th scope="row">Move on when</th><td data-of="Bash">You need lists, retries or tests</td><td data-of="Python">Reading the evidence needs judgement</td><td data-of="LangChain">You must control the order of steps</td><td data-of="LangGraph">A product already does it</td></tr><tr><th scope="row">You write</th><td data-of="Bash">Commands and pipes</td><td data-of="Python">Functions and tests</td><td data-of="LangChain">Tools and instructions</td><td data-of="LangGraph">State, nodes and edges</td></tr><tr><th scope="row">Same result every time</th><td data-of="Bash">Yes</td><td data-of="Python">Yes</td><td data-of="LangChain">No: a model decides</td><td data-of="LangGraph">The steps yes, the model’s part no</td></tr><tr><th scope="row">Main risk</th><td data-of="Bash">Fails quietly without the safety options</td><td data-of="Python">Packages and versions</td><td data-of="LangChain">Confident wrong answers</td><td data-of="LangGraph">More to build and to run</td></tr></tbody></table></div>
+<div class="flows"><section class="ln-7"><h2>One job, growing up</h2><ul class="stations"><li><b>Bash</b><p>List old snapshots with one command.</p></li><li><b>Python</b><p>Check tags and dates, with a dry run and tests.</p></li><li><b>LangChain</b><p>Ask in plain words which ones look safe to delete.</p></li><li><b>LangGraph</b><p>Propose a list, wait for approval, then delete.</p></li></ul></section><section class="ln-1"><h2>Before any script changes something</h2><ul class="stations"><li><b>Look only</b><p>Print what it would do.</p></li><li><b>One item</b><p>Change one, then check it.</p></li><li><b>A few</b><p>In batches, with a stop on errors.</p></li><li><b>Record</b><p>What changed, when, and how to undo it.</p></li></ul></section></div>
+</main>
+<footer>A quick reference, not official documentation. Check details against the current docs.</footer>
+<script src="assets/common.js"></script>
+</body>
+</html>
