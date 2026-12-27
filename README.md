@@ -1,11 +1,11 @@
 # SRE Mind Maps
 
-A small website for studying and revising AWS and Linux for SRE work.
+A small website for studying and revising AWS, Amazon EKS and Linux for SRE work.
 
 Live site: https://shreyas-s55.github.io/sre-mind-maps/
 
-- `index.html` - home page with every topic and a search across both maps
-- `aws.html`, `linux.html` - each has a mind map view and a reading view
+- `index.html` - home page with every topic and a search across all maps
+- `aws.html`, `eks.html`, `linux.html` - each has a mind map view and a reading view
 - `assets/` - styles, scripts, topic data and fonts
 
 Tick topics off on the home page or a topic page to see what is left. Ticks are saved in the browser you use.
