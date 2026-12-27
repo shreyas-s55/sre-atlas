@@ -121,7 +121,7 @@ function render(){
   if(view==='read'){reader.append(article(sel||root));reader.scrollTop=sel===shown[0]&&view===shown[1]?keep[1]:0}
   shown=[sel,view];
   markSide();
-  document.title=(sel&&sel.i?sel.t+' - ':'')+root.t+' - SRE Mind Maps'}
+  document.title=(sel&&sel.i?sel.t+' - ':'')+root.t+' - SRE Atlas'}
 function go(n,{view:v,push=true,move=true}={}){
   if(v)view=v;sel=n;
   trail(n).forEach(p=>open.add(p.i));
