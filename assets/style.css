@@ -32,8 +32,9 @@ header.top{display:flex;align-items:center;gap:14px;padding:10px 18px;background
 .all-maps summary::-webkit-details-marker{display:none}
 .all-maps summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .all-maps[open] summary{background:var(--ink);border-color:var(--ink);color:var(--surface)}
-.all-maps nav{position:absolute;left:0;top:calc(100% + 9px);width:min(720px,calc(100vw - 36px));max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow:auto;overscroll-behavior:contain;columns:3 200px;column-gap:26px;padding:18px 20px 6px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;box-shadow:0 18px 40px rgb(0 0 0/.22);z-index:40}
+.all-maps nav{position:absolute;left:0;top:calc(100% + 9px);width:min(720px,calc(100vw - 36px));max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow:auto;overscroll-behavior:contain;padding:18px 20px 6px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;box-shadow:0 18px 40px rgb(0 0 0/.22);z-index:40}
 .home .all-maps nav{left:auto;right:0}
+.cols{columns:3 200px;column-gap:26px}
 .all-maps section{break-inside:avoid;margin-bottom:14px;padding-left:12px;border-left:4px solid var(--c)}
 .all-maps a{display:block;padding:4px 8px;border-radius:5px;text-decoration:none;line-height:1.35}
 .all-maps section>a{font-weight:800}
@@ -210,7 +211,8 @@ footer{max-width:1180px;margin:0 auto;padding:20px 22px 40px;color:var(--muted);
   header.top .grow{order:2;display:block}
   header.top #theme{order:3}
   .all-maps{order:3;position:static}
-  .all-maps nav,.home .all-maps nav{left:8px;right:8px;top:calc(100% + 6px);width:auto;columns:1;padding:14px 14px 2px;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px)}
+  .all-maps nav,.home .all-maps nav{left:8px;right:8px;top:calc(100% + 6px);width:auto;padding:14px 14px 2px;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px)}
+  .cols{columns:auto}
   .all-maps section>div{display:flex;flex-wrap:wrap;gap:0 4px}
   .all-maps a{padding:7px 8px}
   .app header.top #theme{order:3}
@@ -254,6 +256,7 @@ footer{max-width:1180px;margin:0 auto;padding:20px 22px 40px;color:var(--muted);
   .line .stations li{padding-bottom:14px}
   .stations .tick::before{inset:-9px}
 }
+@media (max-width:900px){.app .all-maps nav{max-height:calc(100vh - 118px);max-height:calc(100dvh - 118px)}}
 @media (max-width:640px) and (pointer:coarse){#in,#out{display:none}}
 @media (pointer:coarse){
   .row .name{padding:8px 7px}
@@ -261,3 +264,9 @@ footer{max-width:1180px;margin:0 auto;padding:20px 22px 40px;color:var(--muted);
 }
 @media (min-width:901px){.tall-btn{display:none}}
 @media (prefers-reduced-motion:no-preference){.side{transition:transform .18s ease,visibility .18s}}
+@media (max-width:380px){
+  .home header.top{column-gap:5px}
+  .home .brand{font-size:15px;gap:6px}
+  .home .brand svg{width:26px;height:19px}
+  .home header.top .btn{font-size:15px;padding:6px 8px}
+}
