@@ -13,7 +13,7 @@
 <header class="top">
 <a class="brand" href="index.html"><svg viewBox="0 0 30 22" aria-hidden="true"><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M3 4h10l6 7h8" stroke="var(--l5)"/><path d="M3 11h24" stroke="var(--l0)"/><path d="M3 18h10l6-7" stroke="var(--l1)"/></g><circle cx="26" cy="11" r="3.4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg><span>SRE Atlas</span></a>
 <span class="grow"></span>
-<details class="all-maps" id="all-maps"><summary class="btn">All maps</summary><nav aria-label="All maps"><div class="cols"><section class="ln-0"><a href="aws.html">AWS</a></section><section class="ln-1"><a href="eks.html">EKS</a></section><section class="ln-2"><a href="linux.html">Linux</a></section><section class="ln-3"><a href="observability.html">Observability</a><div><a href="prometheus.html">Prometheus</a><a href="grafana.html">Grafana</a></div></section><section class="ln-4"><a href="cicd.html">CI/CD</a><div><a href="git.html">Git</a><a href="jenkins.html">Jenkins</a><a href="github-actions.html">GitHub Actions</a><a href="gitlab-ci.html">GitLab CI</a><a href="deployment.html">Deployment and GitOps</a></div></section><section class="ln-5"><a href="infrastructure-as-code.html">Infrastructure as code</a><div><a href="terraform.html">Terraform</a><a href="ansible.html">Ansible</a></div></section><section class="ln-6"><a href="python-and-automation.html">Python and automation</a><div><a href="scripting.html">Python and Bash</a><a href="langchain.html">LangChain and LangGraph</a></div></section><section class="ln-7"><a href="data-stores.html">Data stores</a><div><a href="mongodb.html">MongoDB</a><a href="elasticsearch.html">Elasticsearch</a><a href="rabbitmq.html">RabbitMQ</a><a href="zookeeper.html">ZooKeeper</a></div></section><section class="ln-8"><a href="ai-for-sre.html">AI for SRE</a><div><a href="ai.html">Ways to build an agent</a></div></section><section class="ln-9"><a href="sre-fundamentals.html">SRE fundamentals</a></section></div></nav></details>
+<details class="all-maps" id="all-maps"><summary class="btn">All maps</summary><nav aria-label="All maps"><div class="cols"><section class="ln-0"><a href="aws.html">AWS</a></section><section class="ln-1"><a href="eks.html">EKS</a></section><section class="ln-2"><a href="linux.html">Linux</a></section><section class="ln-3"><a href="observability.html">Observability</a><div><a href="prometheus.html">Prometheus</a><a href="grafana.html">Grafana</a></div></section><section class="ln-4"><a href="cicd.html">CI/CD</a><div><a href="git.html">Git</a><a href="docker.html">Docker</a><a href="jenkins.html">Jenkins</a><a href="github-actions.html">GitHub Actions</a><a href="gitlab-ci.html">GitLab CI</a><a href="deployment.html">Deployment and GitOps</a></div></section><section class="ln-5"><a href="infrastructure-as-code.html">Infrastructure as code</a><div><a href="terraform.html">Terraform</a><a href="ansible.html">Ansible</a></div></section><section class="ln-6"><a href="python-and-automation.html">Python and automation</a><div><a href="scripting.html">Python and Bash</a><a href="langchain.html">LangChain and LangGraph</a></div></section><section class="ln-7"><a href="data-stores.html">Data stores</a><div><a href="mongodb.html">MongoDB</a><a href="elasticsearch.html">Elasticsearch</a><a href="rabbitmq.html">RabbitMQ</a><a href="zookeeper.html">ZooKeeper</a></div></section><section class="ln-8"><a href="ai-for-sre.html">AI for SRE</a><div><a href="ai.html">Ways to build an agent</a></div></section><section class="ln-9"><a href="sre-fundamentals.html">SRE fundamentals</a></section></div></nav></details>
 <button class="btn" id="theme" type="button" aria-label="Switch light or dark">Dark</button>
 </header>
 <main>
@@ -55,6 +55,11 @@
 <div class="atlas-head"><h3 id="h-git">Git</h3><span id="count-git"></span><a href="git.html">Open the Git map</a></div>
 <p class="clear" id="clear-git" hidden>You have read every topic here.</p>
 <div class="lines" id="lines-git"></div>
+</section>
+<section class="atlas part" aria-labelledby="h-docker">
+<div class="atlas-head"><h3 id="h-docker">Docker</h3><span id="count-docker"></span><a href="docker.html">Open the Docker map</a></div>
+<p class="clear" id="clear-docker" hidden>You have read every topic here.</p>
+<div class="lines" id="lines-docker"></div>
 </section>
 <section class="atlas part" aria-labelledby="h-jenkins">
 <div class="atlas-head"><h3 id="h-jenkins">Jenkins</h3><span id="count-jenkins"></span><a href="jenkins.html">Open the Jenkins map</a></div>
@@ -138,27 +143,28 @@
 </section>
 </main>
 <footer>A quick reference, not official documentation. Read a command before you run it, and check limits against the current docs.</footer>
-<script src="assets/data-aws.js?v=20200ce3"></script>
-<script src="assets/data-eks.js?v=ff95b8f0"></script>
-<script src="assets/data-linux.js?v=79bbf696"></script>
-<script src="assets/data-prometheus.js?v=b7d1b8a9"></script>
-<script src="assets/data-grafana.js?v=bfa7634a"></script>
-<script src="assets/data-git.js?v=c5876b15"></script>
-<script src="assets/data-jenkins.js?v=279457e9"></script>
-<script src="assets/data-actions.js?v=d21fde94"></script>
-<script src="assets/data-gitlab.js?v=bc41038e"></script>
-<script src="assets/data-deploy.js?v=505c8091"></script>
-<script src="assets/data-terraform.js?v=d18be2eb"></script>
-<script src="assets/data-ansible.js?v=24f70d3a"></script>
-<script src="assets/data-scripting.js?v=33b53f37"></script>
-<script src="assets/data-langchain.js?v=4d79becc"></script>
-<script src="assets/data-mongodb.js?v=15fbaf31"></script>
-<script src="assets/data-elasticsearch.js?v=aaa83ad8"></script>
-<script src="assets/data-rabbitmq.js?v=b8e1e2a2"></script>
+<script src="assets/data-aws.js?v=684291c6"></script>
+<script src="assets/data-eks.js?v=68965012"></script>
+<script src="assets/data-linux.js?v=b0ae3a78"></script>
+<script src="assets/data-prometheus.js?v=b775be8e"></script>
+<script src="assets/data-grafana.js?v=7300db51"></script>
+<script src="assets/data-git.js?v=5602af99"></script>
+<script src="assets/data-docker.js?v=30df9495"></script>
+<script src="assets/data-jenkins.js?v=e7f79e03"></script>
+<script src="assets/data-actions.js?v=a00f3e45"></script>
+<script src="assets/data-gitlab.js?v=d3a8ead6"></script>
+<script src="assets/data-deploy.js?v=00b72f0a"></script>
+<script src="assets/data-terraform.js?v=298f16a5"></script>
+<script src="assets/data-ansible.js?v=7cf19791"></script>
+<script src="assets/data-scripting.js?v=7d997119"></script>
+<script src="assets/data-langchain.js?v=d9bc3e23"></script>
+<script src="assets/data-mongodb.js?v=e74c3119"></script>
+<script src="assets/data-elasticsearch.js?v=83cd9498"></script>
+<script src="assets/data-rabbitmq.js?v=f92409e7"></script>
 <script src="assets/data-zookeeper.js?v=1eb91d76"></script>
 <script src="assets/data-agents.js?v=f8177a31"></script>
-<script src="assets/data-sre.js?v=504b0a0d"></script>
-<script src="assets/common.js?v=a7f82ea1"></script>
+<script src="assets/data-sre.js?v=a945b9b3"></script>
+<script src="assets/common.js?v=5aa3546e"></script>
 <script src="assets/home.js?v=d6b58963"></script>
 </body>
 </html>

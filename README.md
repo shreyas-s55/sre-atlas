@@ -10,7 +10,7 @@ Live site: https://shreyas-s55.github.io/sre-atlas/
 | EKS | [EKS](eks.html) |
 | Linux | [Linux](linux.html) |
 | Observability | [Prometheus](prometheus.html), [Grafana](grafana.html) |
-| CI/CD | [Git](git.html), [Jenkins](jenkins.html), [GitHub Actions](github-actions.html), [GitLab CI](gitlab-ci.html), [Deployment and GitOps](deployment.html) |
+| CI/CD | [Git](git.html), [Docker](docker.html), [Jenkins](jenkins.html), [GitHub Actions](github-actions.html), [GitLab CI](gitlab-ci.html), [Deployment and GitOps](deployment.html) |
 | Infrastructure as code | [Terraform](terraform.html), [Ansible](ansible.html) |
 | Python and automation | [Python and Bash](scripting.html), [LangChain and LangGraph](langchain.html) |
 | Data stores | [MongoDB](mongodb.html), [Elasticsearch](elasticsearch.html), [RabbitMQ](rabbitmq.html), [ZooKeeper](zookeeper.html) |
